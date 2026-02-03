@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Film Populer TMDb</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #111;
+      color: white;
+      padding: 20px;
+    }
+    input {
+      padding: 8px;
+      width: 300px;
+      margin-bottom: 20px;
+    }
+    .movies {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    .movie {
+      background: #222;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    img {
+      width: 100%;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎬 Film Populer</h1>
+
+<input type="text" id="search" placeholder="Cari film populer...">
+
+<div class="movies" id="movies"></div>
+
+<script>
+  const moviesContainer = document.getElementById("movies");
+  const searchInput = document.getElementById("search");
+
+  async function loadMovies(keyword = "") {
+    const res = await fetch(`/api/movies?search=${keyword}`);
+    const data = await res.json();
+
+    moviesContainer.innerHTML = "";
+
+    data.forEach(movie => {
+      const div = document.createElement("div");
+      div.classList.add("movie");
+
+      div.innerHTML = `
+        <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}">
+        <h3>${movie.title}</h3>
+        <p>⭐ Rating: ${movie.vote_average}</p>
+      `;
+
+      moviesContainer.appendChild(div);
+    });
+  }
+
+  loadMovies();
+
+  searchInput.addEventListener("keyup", () => {
+    loadMovies(searchInput.value);
+  });
+</script>
+
+</body>
+</html>
